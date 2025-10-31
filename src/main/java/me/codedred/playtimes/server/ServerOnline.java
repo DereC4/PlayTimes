@@ -16,11 +16,16 @@ public class ServerOnline implements ServerStatus {
 
   @Override
   public UUID getUUID(@NotNull String name) {
-    UUID uuid = Bukkit.getServer().getOfflinePlayer(name).getUniqueId();
-    if (!StatManager.getInstance().hasJoinedBefore(uuid)) {
+    try {
+      UUID uuid = Bukkit.getServer().getOfflinePlayer(name).getUniqueId();
+      if (!StatManager.getInstance().hasJoinedBefore(uuid)) {
+        return null;
+      }
+      return uuid;
+    } catch (Exception e) {
+      // Player profile not found return null so we handle that big Mojang error - DerexXD
       return null;
     }
-    return uuid;
   }
 
   @Override
